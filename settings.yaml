@@ -1,0 +1,256 @@
+model-settings:
+  backend: "open_clip"
+  device: "auto"
+  model-name: "ViT-B-32-quickgelu"
+  pretrained: "openai"
+  prediction-threshold: 0.20
+  threat-threshold: 0.28
+  top-k: 5
+
+runtime-settings:
+  camera-index: 0
+  analysis-every-n-frames: 8
+  persistence-limit: 3
+  evidence-cooldown-seconds: 12
+
+video-analysis:
+  report-dir: "MARK1_VIDEO ANALYSIS REPORT"
+  sample-every-n-frames: 12
+  max-evidence-snapshots: 12
+  preview-every-n-samples: 5
+  supported-formats:
+    - ".mp4"
+    - ".avi"
+    - ".mov"
+    - ".mkv"
+    - ".webm"
+    - ".m4v"
+    - ".wmv"
+    - ".mpeg"
+    - ".mpg"
+    - ".flv"
+    - ".ts"
+
+auth:
+  admin-id: "abhishar"
+  password: "admin123"
+
+label-settings:
+  default-label: "normal behavior"
+  labels:
+    - name: "normal behavior"
+      threat: false
+      severity: "normal"
+      description: "Routine human activity with no obvious threat indicators."
+      prompts:
+        - "normal"
+        - "normal behavior"
+        - "a calm normal scene with people behaving normally"
+        - "ordinary daily activity with no threat"
+    - name: "fighting"
+      threat: true
+      severity: "high"
+      description: "Physical fighting, punching, kicking, or aggressive contact."
+      prompts:
+        - "fighting"
+        - "two people physically scuffling or fighting"
+        - "a person punching or kicking another person"
+        - "a violent physical altercation between people"
+    - name: "scuffling"
+      threat: true
+      severity: "high"
+      description: "Close physical scuffling, wrestling, grabbing, or shoving."
+      prompts:
+        - "scuffling"
+        - "two people physically scuffling"
+        - "people grabbing and shoving each other"
+    - name: "phone"
+      threat: false
+      severity: "observe"
+      description: "A visible mobile phone. Usually not a threat unless paired with another risky scene."
+      prompts:
+        - "phone"
+        - "a person holding a mobile phone"
+        - "a person using a mobile phone"
+    - name: "bottle"
+      threat: false
+      severity: "observe"
+      description: "A visible bottle or similar object."
+      prompts:
+        - "bottle"
+        - "a person holding a bottle"
+        - "a bottle on a table or floor"
+    - name: "knife"
+      threat: true
+      severity: "critical"
+      description: "A knife, sharp weapon, or person holding a knife-like object."
+      prompts:
+        - "knife"
+        - "a person holding a knife or sharp weapon"
+        - "a close-up photo of a knife in someone's hand"
+    - name: "black metal pistol"
+      threat: true
+      severity: "critical"
+      description: "A handgun, pistol, or gun-like object."
+      prompts:
+        - "black metal pistol"
+        - "a person holding a handgun or pistol"
+        - "a person pointing a gun at the camera"
+        - "a black metal handgun in someone's hand"
+    - name: "long rifle or shotgun"
+      threat: true
+      severity: "critical"
+      description: "A long firearm such as a rifle or shotgun."
+      prompts:
+        - "a person holding a long rifle or shotgun"
+        - "a long gun rifle or shotgun"
+        - "a person carrying a rifle"
+    - name: "abandoned backpack"
+      threat: true
+      severity: "medium"
+      description: "An unattended bag or backpack that may require operator review."
+      prompts:
+        - "abandoned backpack"
+        - "a suspicious unattended bag or backpack on the floor"
+        - "an unattended backpack in a public area"
+    - name: "face-concealing mask"
+      threat: true
+      severity: "medium"
+      description: "A face-concealing mask, balaclava, or hidden face that may require review."
+      prompts:
+        - "face-concealing mask"
+        - "a person wearing a dark balaclava or face-concealing mask"
+        - "a masked person with their face concealed"
+    - name: "suspicious behavior"
+      threat: true
+      severity: "medium"
+      description: "Behavior that may look evasive, aggressive, or unusual and needs human review."
+      prompts:
+        - "suspicious behavior"
+        - "a person running away quickly and suspiciously"
+        - "a group of people gathering suspiciously"
+        - "a person looking around suspiciously"
+    - name: "security fence climbing"
+      threat: true
+      severity: "high"
+      description: "A person climbing over a security fence or barrier."
+      prompts:
+        - "a person climbing over a security fence"
+        - "a person climbing over a locked fence"
+        - "a person crossing a security barrier"
+    - name: "window breaking"
+      threat: true
+      severity: "high"
+      description: "Breaking glass, smashing a window, or forced entry behavior."
+      prompts:
+        - "a person breaking a window"
+        - "someone smashing glass"
+        - "forced entry through a broken window"
+    - name: "falling or collapsing"
+      threat: true
+      severity: "medical"
+      description: "A person falling, collapsing, or lying on the floor in distress."
+      prompts:
+        - "a person falling or collapsing on the floor"
+        - "a person lying on the floor needing help"
+        - "a medical emergency with a collapsed person"
+    - name: "vandalism"
+      threat: true
+      severity: "medium"
+      description: "Spray painting, vandalizing, damaging, or defacing property."
+      prompts:
+        - "a person spray painting or vandalizing a wall"
+        - "someone vandalizing property"
+        - "graffiti being sprayed on a wall"
+    - name: "mobile phone while driving"
+      threat: true
+      severity: "safety"
+      description: "A driver using a mobile phone while driving."
+      prompts:
+        - "a person using a mobile phone while driving"
+        - "a driver distracted by a phone"
+        - "unsafe phone use while driving"
+    - name: "fire or smoke"
+      threat: true
+      severity: "critical"
+      description: "Visible fire, heavy smoke, or a possible fire emergency."
+      prompts:
+        - "fire or smoke in a room"
+        - "visible flames or heavy smoke"
+        - "a fire emergency captured by security camera"
+    - name: "theft or snatching"
+      threat: true
+      severity: "high"
+      description: "A theft, bag snatching, or forceful grabbing of property."
+      prompts:
+        - "a person stealing a bag"
+        - "a bag snatching incident"
+        - "a person forcefully grabbing property from someone"
+    - name: "crowd panic"
+      threat: true
+      severity: "high"
+      description: "People running, panicking, or rapidly fleeing the area."
+      prompts:
+        - "a crowd of people panicking"
+        - "people running away in fear"
+        - "a chaotic emergency scene with people fleeing"
+    - name: "robbery"
+      threat: true
+      severity: "critical"
+      description: "Robbery, threatening theft, or a person being forced to hand over property."
+      prompts:
+        - "a robbery captured by security camera"
+        - "a person threatening another person during a robbery"
+        - "someone being forced to hand over money or property"
+    - name: "explosion"
+      threat: true
+      severity: "critical"
+      description: "Explosion, blast, fireball, or sudden destructive event."
+      prompts:
+        - "an explosion captured on video"
+        - "a blast or fireball in a security camera frame"
+        - "debris and smoke after an explosion"
+    - name: "vehicle crash"
+      threat: true
+      severity: "critical"
+      description: "Vehicle collision, crash, accident, or road impact."
+      prompts:
+        - "a vehicle crash"
+        - "a car accident on the road"
+        - "two vehicles collided"
+    - name: "forced entry"
+      threat: true
+      severity: "high"
+      description: "A person forcing open a door, gate, lock, or entry point."
+      prompts:
+        - "a person forcing open a door"
+        - "someone breaking into a building"
+        - "forced entry through a locked door"
+    - name: "crowbar or blunt weapon"
+      threat: true
+      severity: "high"
+      description: "A crowbar, bat, stick, or blunt weapon visible in the scene."
+      prompts:
+        - "a person holding a crowbar"
+        - "a person holding a bat or blunt weapon"
+        - "a person carrying a metal rod as a weapon"
+    - name: "injured person"
+      threat: true
+      severity: "medical"
+      description: "A visibly injured person or scene requiring emergency review."
+      prompts:
+        - "an injured person on the floor"
+        - "a person bleeding or needing medical help"
+        - "a wounded person in a security camera frame"
+      name: "behavioral analytics"
+      threat: false
+      severity: "observe"
+      description: "Normal office movement, discussion, collaboration, and routine workplace activity."
+      prompts:
+        - "people working in an office environment"
+        - "employees sitting at desks and working on computers"
+        - "staff discussing work in a professional office"
+        - "a normal office workspace with routine employee activity"
+        - "people walking and interacting in an office hallway"
+        - "a workplace meeting in a normal office setting"
+        - "a person sitting in an office envirenment"

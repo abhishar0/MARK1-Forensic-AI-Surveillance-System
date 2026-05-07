@@ -1,0 +1,7 @@
+opencv-python
+open_clip_torch
+torch
+torchvision
+Pillow
+PyYAML
+numpy

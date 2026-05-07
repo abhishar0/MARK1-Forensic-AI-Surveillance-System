@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+MARK1_EVIDENCE/
+MARK1_REPORTS/
+
+GIT SCREENSHOT/
+
+*.json
+*.csv
